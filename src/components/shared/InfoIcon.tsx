@@ -1,6 +1,7 @@
 "use client";
 
 import { Icon } from "@/components/shared";
+import { createPortal } from "react-dom";
 import { useEffect, useId, useRef, useState } from "react";
 
 interface Props {
@@ -10,10 +11,16 @@ interface Props {
 export default function InfoIcon({ children }: Props) {
   const [isVisible, setIsVisible] = useState(false);
   const [position, setPosition] = useState({ left: 8, top: 8 });
+  const [isMounted, setIsMounted] = useState(false);
+
   const tooltipId = useId();
 
   const buttonRef = useRef<HTMLButtonElement>(null);
   const tooltipRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   useEffect(() => {
     if (!isVisible) return;
@@ -83,22 +90,26 @@ export default function InfoIcon({ children }: Props) {
         <Icon icon="info-circle" size={23} className="bg-gray" />
       </button>
 
-      <div
-        ref={tooltipRef}
-        id={tooltipId}
-        role="tooltip"
-        style={{
-          left: position.left,
-          top: position.top,
-        }}
-        className={`bg-font-dark fixed z-50 w-max max-w-[calc(100vw-1rem)] break-words rounded-sm p-6 text-sm text-white transition-opacity ${
-          isVisible
-            ? "pointer-events-auto opacity-100"
-            : "pointer-events-none opacity-0"
-        }`}
-      >
-        {children}
-      </div>
+      {isMounted &&
+        createPortal(
+          <div
+            ref={tooltipRef}
+            id={tooltipId}
+            role="tooltip"
+            style={{
+              left: position.left,
+              top: position.top,
+            }}
+            className={`z-99 fixed w-max max-w-[calc(100vw-1rem)] break-words rounded-sm bg-font-dark p-6 text-sm text-white transition-opacity ${
+              isVisible
+                ? "pointer-events-auto opacity-100"
+                : "pointer-events-none opacity-0"
+            }`}
+          >
+            {children}
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }
