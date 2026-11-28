@@ -38,9 +38,9 @@ const FormTrigger = ({ freePlaces }: Props) => {
               <Icon icon="plus-solid-full" size={20} className="bg-accent" />
             </div>
 
-            <div className="text-center text-accent">Nowy formularz</div>
+            <div className="mt-2 text-center text-accent">Nowy formularz</div>
             <div className="mt-2 text-sm text-font-light">
-              Wolne miejsca {freePlaces}
+              Wolne miejsca: {freePlaces}
             </div>
 
             <div className="mt-4 text-center text-sm text-error">
