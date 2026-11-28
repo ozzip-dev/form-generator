@@ -54,17 +54,23 @@ export async function formHasInputWithId(
   return form.inputs.some(({ id }) => id === inputId);
 }
 
-export const hasReachedFormLimit = async (
-  userId: ObjectId,
-): Promise<boolean> => {
+export const getLimitedFormCount = async (): Promise<number> => {
+  const user = await requireUser();
+
   const formsCount = await db.collection("form").countDocuments({
-    createdBy: userId,
+    createdBy: new ObjectId(user.id),
     state: {
       $in: ["active", "draft"],
     },
   });
 
-  console.log("cound:", { formsCount, maxFormCount });
+  return formsCount || 0;
+};
+
+export const hasReachedFormLimit = async (
+  userId: ObjectId,
+): Promise<boolean> => {
+  const formsCount = await getLimitedFormCount();
 
   return formsCount >= maxFormCount;
 };
@@ -410,7 +416,6 @@ export async function copyForm(
 export const checkFormLimitError = async (
   userId: ObjectId,
 ): Promise<string | null> => {
-  console.log("reached", await hasReachedFormLimit(userId));
   if (await hasReachedFormLimit(userId)) {
     return `Limit formularzy osiągnięty: ${maxFormCount}`;
   }

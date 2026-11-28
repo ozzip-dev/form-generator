@@ -1,4 +1,7 @@
-import { getSerializedFormList } from "@/services/form-service";
+import {
+  getLimitedFormCount,
+  getSerializedFormList,
+} from "@/services/form-service";
 import FormLink from "./FormLink";
 import { SuspenseErrorBoundary, SectionHeader } from "@/components/shared";
 import FormTrigger from "../FormTrigger";
@@ -6,8 +9,9 @@ import { maxFormCount } from "@/helpers/formHelpers";
 
 const FormsLIst = async () => {
   const forms = await getSerializedFormList();
-  const formsRatio = Math.min((forms.length / maxFormCount) * 100, 100);
-  const freePlaces = maxFormCount - forms.length;
+  const limitedFormCount = await getLimitedFormCount();
+  const formsRatio = Math.min((limitedFormCount / maxFormCount) * 100, 100);
+  const freePlaces = maxFormCount - limitedFormCount;
 
   return (
     <>
@@ -17,7 +21,7 @@ const FormsLIst = async () => {
         </div>
         <div className="mt-4">
           <div className="text-sm text-font-light">
-            Wykorzystano {forms.length} z {maxFormCount}
+            Wykorzystano {limitedFormCount} z {maxFormCount}
           </div>
           <div className="mt-2 h-2 rounded-full bg-white">
             <div
