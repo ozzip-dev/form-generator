@@ -67,7 +67,7 @@ const FormHeaderImageUpload = ({ formId, headerFileData }: Props) => {
             {...{
               onFileUploaded,
               acceptedExtentions: { "image/*": [] },
-              text: "Obraz nad tytułem",
+              text: "Grafika nagłówka",
             }}
           />
         </div>

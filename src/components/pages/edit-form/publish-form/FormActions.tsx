@@ -144,11 +144,10 @@ const FormActions = ({ formStructure }: Props) => {
   return (
     <div className="py-8">
       <Card className="mb-8 bg-white">
-        <h3 className="mb-8 text-lg">Ustawienia</h3>
-        <div className="flex flex-col gap-16">
+        <div className="flex flex-col gap-2 [&>*:not(:first-child)]:border-t [&>*:not(:first-child)]:border-gray [&>*:not(:first-child)]:pt-6">
           <PublishFormButton form={formStructure} />
           {(!!addFieldPublishError || hasAnyError) && (
-            <Card className="!bg-error/10 w-full !border-error text-sm text-error">
+            <Card className="w-full !border-error !bg-error/10 text-sm text-error">
               <p className="mb-2">Błąd publikacji</p>
               <div className="text-xs">
                 {errorsList.map(({ errorMsg, id }) => {
@@ -175,7 +174,7 @@ const FormActions = ({ formStructure }: Props) => {
           )}
           <AliasUrlForm {...formStructure} />
           <FormProvider {...methods}>
-            <form>
+            <form className="mb-[18px]">
               <div className="grid">
                 <div className="relative w-full">
                   <SelectFieldController

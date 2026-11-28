@@ -61,7 +61,7 @@ const PublishFormButton = ({ form }: Props) => {
         })
       }
       isLoading={isPending}
-      className="w-full"
+      className="mb-[18px] w-full"
     >
       Opublikuj
     </Button>
