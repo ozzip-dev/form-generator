@@ -6,7 +6,7 @@ import { maxFormCount } from "@/helpers/formHelpers";
 
 const FormsLIst = async () => {
   const forms = await getSerializedFormList();
-  const formsRatio = (forms.length / maxFormCount) * 100;
+  const formsRatio = Math.min((forms.length / maxFormCount) * 100, 100);
   const freePlaces = maxFormCount - forms.length;
 
   return (
