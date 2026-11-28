@@ -202,7 +202,7 @@ const FormActions = ({ formStructure }: Props) => {
                   </div>
 
                   <InfoIcon>
-                    <div className="relative z-40">
+                    <div>
                       <div>
                         <span className="font-semibold">Jawny: </span>
                         <span>
@@ -223,13 +223,21 @@ const FormActions = ({ formStructure }: Props) => {
                 </div>
               </div>
 
-              <div className="w-fit text-sm">
-                <CheckboxSwitch
-                  label="E-mail kontaktowy"
-                  name="displayAuthorEmail"
-                  control={control}
-                  onChangeAction={handleSwitch}
-                />
+              <div className="flex justify-between">
+                <div className="w-fit text-sm">
+                  <CheckboxSwitch
+                    label="Email kontaktowy"
+                    name="displayAuthorEmail"
+                    control={control}
+                    onChangeAction={handleSwitch}
+                  />
+                </div>
+                <InfoIcon>
+                  <div>
+                    Wyświetl email kontaktowy konta, które utworzyło formularz,
+                    w stopce opublikowanego formularza
+                  </div>
+                </InfoIcon>
               </div>
             </form>
           </FormProvider>

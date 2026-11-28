@@ -33,7 +33,7 @@ const RemoveAliasButton = ({ form }: Props) => {
         isLoading={isPending}
         variant="empty-accent"
         type="button"
-        className="!w-full"
+        className="mb-[18px] !w-full"
       >
         Usuń alias
       </Button>

@@ -1,7 +1,7 @@
 "use client";
 
 import { setAliasUrlAction } from "@/actions/edit-form/publish-form/setAliasUrlAction";
-import { InputFields } from "@/components/shared";
+import { InfoIcon, InputFields } from "@/components/shared";
 import { useAutoLoader } from "@/context/LoaderContextProvider";
 import { useEditForm } from "@/hooks/useEditForm";
 import {
@@ -18,8 +18,8 @@ import { InputData, InputType } from "@/enums";
 const dataInputUrl: InputData[] = [
   {
     name: "url",
-    label: "Edytuj adres formularza",
-    placeholder: "www:formularz",
+    label: "",
+    placeholder: "Alias",
     type: InputType.TEXT,
   },
 ];
@@ -54,17 +54,40 @@ export default function AliasUrlForm(form: FormSerialized) {
   }, [reset, form.url, form._id]);
 
   return (
-    <form className="">
+    <form>
       <div className="w-full">
-        <InputFields
-          inputsData={dataInputUrl}
-          register={register}
-          errorMsg={errors}
-          onChange={handleEditLabel}
-        />
-      </div>
+        <label
+          htmlFor="url"
+          className="block pb-1 transition-colors duration-200 group-focus-within:text-accent"
+        >
+          Edytuj adres formularza
+          <span className="inline-flex align-super text-sm"></span>
+        </label>
+        <div className="flex items-start justify-between [&>div:first-child]:w-full">
+          <InputFields
+            inputsData={dataInputUrl}
+            register={register}
+            errorMsg={errors}
+            onChange={handleEditLabel}
+          />
 
-      {form.url && <RemoveAliasButton form={form} />}
+          <div className="pt-4">
+            <InfoIcon>
+              <div>
+                Domyślnie formularz zostanie opublikowany pod adresem /
+                {form._id}.
+              </div>
+              <div>
+                Jeśli chcesz utworzyć swój własny adres, wpisz go tutaj, np.
+                &#34;moja-ankieta&#34; utworzy formularz pod adresem
+                /moja-ankieta.
+              </div>
+            </InfoIcon>
+          </div>
+        </div>
+
+        {form.url && <RemoveAliasButton form={form} />}
+      </div>
     </form>
   );
 }
