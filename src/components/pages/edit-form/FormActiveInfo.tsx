@@ -130,6 +130,13 @@ const FormActiveInfo = ({ submissionCount }: Props) => {
     }
   };
 
+  const formDetails: Record<string, string> = {
+    Kategoria: mapTypes[type],
+    "Tryb wyników": resultVisibility === "open" ? "jawny" : "tajny",
+    Utworzono: formatDateAndTime(createdAt),
+    Opublikowano: formatDateAndTime(updatedAt),
+  };
+
   return (
     <div className="flex flex-col md:flex-row md:gap-8">
       <div className="flex-1 pt-8 md:pb-32">
@@ -235,22 +242,11 @@ const FormActiveInfo = ({ submissionCount }: Props) => {
 
         <Card>
           <div className="mb-4 font-extrabold">Szczegóły</div>
-
-          <div className="flex">
-            <p className="w-52">Kategoria:</p> <p>{mapTypes[type]}</p>
-          </div>
-          <div className="flex">
-            <p className="w-52">Tryb wyników:</p>{" "}
-            <p>{resultVisibility === "open" ? "jawny" : "tajny"}</p>
-          </div>
-          <div className="flex">
-            <p className="w-52">Utworzono:</p>{" "}
-            <p>{formatDateAndTime(createdAt)}</p>
-          </div>
-          <div className="flex">
-            <p className="w-52">Opublikowano:</p>{" "}
-            <p>{formatDateAndTime(updatedAt)}</p>
-          </div>
+          {Object.keys(formDetails).map((key, idx) => (
+            <div className="flex" key={idx}>
+              <p className="w-52">{key}</p> <p>{formDetails[key]}</p>
+            </div>
+          ))}
         </Card>
       </div>
       <div className="scrollbar-custom sticky top-0 mb-32 pt-8 md:mb-0 md:h-[calc(100dvh-11rem)] md:w-[26rem]">
