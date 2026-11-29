@@ -172,10 +172,10 @@ const FormActiveInfo = ({ submissionCount }: Props) => {
         )}
         <Card className="mb-8 flex flex-col gap-4 sm:flex-row sm:justify-between">
           <div>
+            zapisane wyniki:{" "}
             <span className="text-extrabold mr-2 text-xl">
               {submissionCount}
             </span>
-            zapisane wyniki{" "}
           </div>
 
           <ButtonLink
