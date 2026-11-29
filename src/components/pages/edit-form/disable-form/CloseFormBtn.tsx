@@ -25,16 +25,11 @@ function CloseFormBtn({ isEditorOpen, setIsEditorOpen }: Props) {
               className="bg-accent group-hover:bg-white"
             />
           }
-          <p>
-            {" "}
-            {!isEditorOpen ? "Zamknij publikację" : "Zamykanie formularza"}
-          </p>
+          <p>Zamknij publikację</p>
         </div>{" "}
       </Button>
       <p className="mt-2 text-sm text-font-light">
-        {!isEditorOpen
-          ? "Formularz przestanie działać. Wyniki zostaną."
-          : "Dokończ w panelu zamykania."}
+        Formularz przestanie działać. Wyniki zostaną
       </p>
     </div>
   );

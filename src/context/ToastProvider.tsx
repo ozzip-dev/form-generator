@@ -1,7 +1,7 @@
 "use client";
 import { createContext, useState, ReactNode, useContext } from "react";
 
-type Toast = {
+export type Toast = {
   id: number;
   title: string;
   description?: string;

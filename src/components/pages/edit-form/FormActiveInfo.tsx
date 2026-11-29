@@ -1,6 +1,12 @@
 "use client";
 
-import { Button, ButtonLink, Card, Icon } from "@/components/shared";
+import {
+  Button,
+  ButtonLink,
+  Card,
+  Icon,
+  ModalWrapper,
+} from "@/components/shared";
 import { useFormData } from "@/context/FormDataContextProvider";
 import { useUser } from "@/context/UserContextProvider";
 import { isActive, isUserAuthor } from "@/helpers/formHelpers";
@@ -149,12 +155,13 @@ const FormActiveInfo = ({ submissionCount }: Props) => {
           </div>
         </div>
 
-        {isEditorOpen && (
-          <Card className="mb-8">
-            {isFormActive && _id && (
-              <CloseFormEditor formId={_id} setIsEditorOpen={setIsEditorOpen} />
-            )}
-          </Card>
+        {isFormActive && _id && (
+          <ModalWrapper
+            isOpen={isEditorOpen}
+            onClose={() => setIsEditorOpen(false)}
+          >
+            <CloseFormEditor formId={_id} setIsEditorOpen={setIsEditorOpen} />
+          </ModalWrapper>
         )}
         <Card className="mb-8 flex flex-col gap-4 sm:flex-row sm:justify-between">
           <div>
@@ -186,7 +193,7 @@ const FormActiveInfo = ({ submissionCount }: Props) => {
         <Card className="mb-8">
           <div className="mb-4 font-extrabold">Opublikowany pod adresem</div>
 
-          <div className="font-semibold text-font-dark">{link}</div>
+          <div className="truncate font-semibold text-font-dark">{link}</div>
           <div className="mt-4 flex flex-col gap-4 sm:flex-row">
             <Button
               className="w-fit"

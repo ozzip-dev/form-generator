@@ -2,7 +2,8 @@
 
 import { disableFormAction } from "@/actions/form/disableFormAction";
 import { Button, Icon } from "@/components/shared";
-import { useModal } from "@/context/ModalContextProvider";
+import { useLoader } from "@/context/LoaderContextProvider";
+import { Toast, useToast } from "@/context/ToastProvider";
 import { Dispatch, SetStateAction, useRef } from "react";
 import TextEditor from "./text-editor/TextEditor";
 
@@ -13,11 +14,24 @@ type Props = {
 
 const CloseFormEditor = ({ formId, setIsEditorOpen }: Props) => {
   const editorContentRef = useRef<string>("");
-  const { openModal } = useModal();
+  const { setLoading } = useLoader();
+  const { toast } = useToast();
 
   const handleCancel = () => {
     setIsEditorOpen(false);
     editorContentRef.current = "";
+  };
+
+  const errorToast: Omit<Toast, "id"> = {
+    title: "Błąd",
+    description: "Nie udało się zamknąć publikacji formularza.",
+    variant: "error",
+  };
+
+  const successToast: Omit<Toast, "id"> = {
+    title: "Sukces!",
+    description: "Publikacja formularza zamknięta",
+    variant: "success",
   };
 
   return (
@@ -26,8 +40,9 @@ const CloseFormEditor = ({ formId, setIsEditorOpen }: Props) => {
         <h3 className="mb-2 font-extrabold">Zamknąć publikację formularza?</h3>
         <p className="text-sm text-font-light">
           {" "}
-          Formularz przestanie przyjmować odpowiedzi. Zapisane wyniki wciąż będą
-          dostępne.
+          Formularz przestanie być aktywny i użytkownicy nie będą mogli
+          przesyłać odpowiedzi. Zapisane wyniki będą wciąż dostępne (do czasu
+          usunięcia formularza).
         </p>
 
         <p className="my-2 text-sm text-font-light">
@@ -55,25 +70,22 @@ const CloseFormEditor = ({ formId, setIsEditorOpen }: Props) => {
           type="button"
           variant="primary-rounded"
           className="h-fit"
-          onClickAction={() => {
-            openModal({
-              action: async () => {
-                await disableFormAction(formId, editorContentRef.current);
-                setIsEditorOpen(false);
-                editorContentRef.current = "";
-              },
-              header: (
-                <>
-                  Czy zamknąć formularz?
-                  <br />
-                  <div className="font-semibold">
-                    Użytkownicy nie będą mogli przesyłać odpowiedzi, ale wyniki
-                    będą wciąż dostępne (do czasu usunięcia formularza)
-                  </div>
-                </>
-              ),
-              confirmBtnMessage: "Zamknij",
-            });
+          onClickAction={async () => {
+            setLoading("fullscreen", true);
+            setIsEditorOpen(false);
+            try {
+              const result = await disableFormAction(
+                formId,
+                editorContentRef.current,
+              );
+              if ("validationErrors" in result) {
+                toast(errorToast);
+              } else toast(successToast);
+            } catch {
+              toast(errorToast);
+            } finally {
+              setLoading("fullscreen", false);
+            }
           }}
         >
           <div className="flex items-center gap-2">
