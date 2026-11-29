@@ -96,7 +96,7 @@ const EditFormPage = async (props: Props) => {
                 errorMessage="Błąd tworzenia pól formularza"
                 size="sm"
               >
-                <AddFormField formId={formId} idx={inputs.length + 1} />
+                <AddFormField formId={formId} inputCount={inputs.length} />
               </SuspenseErrorBoundary>
             )}
           </div>{" "}

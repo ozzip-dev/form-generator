@@ -1,8 +1,8 @@
 "use client";
-import { editFormHeaderAction } from "@/actions/edit-form/editFormHeaderAction";
 
+import { editFormHeaderAction } from "@/actions/edit-form/editFormHeaderAction";
 import { useUser } from "@/context/UserContextProvider";
-import { isUserAuthor } from "@/helpers/formHelpers";
+import { getPublishFormInputErrors, isUserAuthor } from "@/helpers/formHelpers";
 import { FormSerialized } from "@/types/form";
 import { UserSerialized } from "@/types/user";
 import RemoveFormButton from "../RemoveFormButton";
@@ -29,10 +29,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useFormData } from "@/context/FormDataContextProvider";
 import { useEditForm } from "@/hooks/useEditForm";
 import { toggleDisplayAuthorEmailAction } from "@/actions/edit-form/toggleDisplayAuthorEmailAction";
-import {
-  useAddFieldPublishError,
-  useHeaderPublishError,
-} from "@/context/PublishFormErrorContextProvider";
+import { useHeaderPublishError } from "@/context/PublishFormErrorContextProvider";
 import { useAutoLoader, useLoader } from "@/context/LoaderContextProvider";
 
 const dataSelectOptions: { label: string; value: FormType | "" }[] = [
@@ -68,8 +65,10 @@ const FormActions = ({ formStructure }: Props) => {
   const { userPromise } = useUser();
   const user: UserSerialized | null = use(userPromise);
   const isAuthor = user && isUserAuthor(formStructure, user._id);
-  const { error: addFieldPublishError } = useAddFieldPublishError();
   const { error: headerPublishError } = useHeaderPublishError();
+  const inputErrors = headerPublishError
+    ? getPublishFormInputErrors(formStructure.inputs)
+    : null;
 
   const methods = useForm<EditFormHeaderSchema>({
     resolver: zodResolver(editFormHeaderSchema),
@@ -112,10 +111,6 @@ const FormActions = ({ formStructure }: Props) => {
     });
   };
 
-  const hasAnyError = Object.values(headerPublishError?.headerError ?? {}).some(
-    (value) => value !== "",
-  );
-
   const errorsList = [
     {
       errorMsg: headerPublishError?.headerError?.type,
@@ -130,23 +125,22 @@ const FormActions = ({ formStructure }: Props) => {
       id: "#title",
     },
     {
-      errorMsg: headerPublishError?.missingHeadersError,
-      id: "#kkkk",
+      errorMsg: inputErrors?.missingHeadersError?.msg,
+      id: `#${inputErrors?.missingHeadersError?.id}`,
     },
     {
-      errorMsg: addFieldPublishError,
+      errorMsg: inputErrors?.addFieldError,
       id: "#addBtn",
     },
   ];
-
-  console.log("", errorsList);
+  const hasAnyError = errorsList.some(({ errorMsg }) => !!errorMsg);
 
   return (
     <div className="py-8">
       <Card className="mb-8 bg-white">
         <div className="flex flex-col gap-2 [&>*:not(:first-child)]:border-t [&>*:not(:first-child)]:border-gray [&>*:not(:first-child)]:pt-6">
           <PublishFormButton form={formStructure} />
-          {(!!addFieldPublishError || hasAnyError) && (
+          {hasAnyError && (
             <Card className="w-full !border-error !bg-error/10 text-sm text-error">
               <p className="mb-2">Błąd publikacji</p>
               <div className="text-xs">

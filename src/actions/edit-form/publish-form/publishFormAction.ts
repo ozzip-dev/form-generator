@@ -2,7 +2,7 @@
 
 import { db } from "@/lib/mongo";
 import { publishForm } from "@/services/form-service";
-import { isUserAuthor } from "@/helpers/formHelpers";
+import { isUserAuthor, getPublishFormInputErrors } from "@/helpers/formHelpers";
 import { FormSerialized } from "@/types/form";
 import { requireUser } from "@/services/user-service";
 
@@ -34,10 +34,6 @@ const HEADER_FIELDS: {
   },
 ];
 
-const ADD_FIELD_ERROR = "dodaj jedno pytanie";
-const INPUT_HEADER_ERROR_SG = "wpisz tytuł pytania";
-const INPUT_HEADER_ERROR_PL = "wpisz tytuły pytań";
-
 export type PublishFormActionResult =
   | {
       success: true;
@@ -47,7 +43,7 @@ export type PublishFormActionResult =
       success: false;
       headerError: HeaderErrors | null;
       addFieldError: string | null;
-      missingHeadersError: string | null;
+      missingHeadersError: { msg: string; id: string } | null;
     };
 
 export async function publishFormAction(
@@ -70,22 +66,19 @@ export async function publishFormAction(
   const headerError =
     Object.keys(headerErrorObj).length > 0 ? headerErrorObj : null;
 
-  const addFieldError = form.inputs?.length ? null : ADD_FIELD_ERROR;
+  const { addFieldError, missingHeadersError } = getPublishFormInputErrors(
+    form.inputs,
+  );
 
-  const missingHeaders: number =
-    form.inputs.filter(({ header }) => !header).length || 0;
-  const getMissingHeadersError = (): string | null => {
-    if (!missingHeaders) return null;
-    if (missingHeaders == 1) return INPUT_HEADER_ERROR_SG;
-    return INPUT_HEADER_ERROR_PL;
-  };
+  const hasError: boolean =
+    !!headerError || !!addFieldError || !!missingHeadersError;
 
-  if (headerError || addFieldError) {
+  if (hasError) {
     return {
       success: false,
       headerError,
       addFieldError,
-      missingHeadersError: getMissingHeadersError(),
+      missingHeadersError,
     };
   }
 

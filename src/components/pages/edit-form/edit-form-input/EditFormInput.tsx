@@ -34,18 +34,18 @@ import InputEditor from "./InputEditor";
 import InputFieldHeader from "./InputFieldHeader";
 import ToggleInputs from "./toggle-inputs/ToggleInputs";
 
-const dataInputLabel: InputData[] = [
-  {
-    name: "header",
-    placeholder: "Pytanie",
-    label: `Pytanie`,
-    type: InputType.TEXT,
-  },
-];
-
 const EditFormInput = () => {
   const { formId, input, inputIdx, inputNumber, isLastInput } = useInputData();
   const focusRegionRef = useRef<HTMLDivElement>(null);
+
+  const dataInputLabel: InputData[] = [
+    {
+      name: "header",
+      placeholder: "Pytanie",
+      label: `Pytanie`,
+      type: InputType.TEXT,
+    },
+  ];
 
   useLayoutEffect(() => {
     if (!isLastInput || !consumeFocusOnLastEditField(formId)) return;
@@ -130,10 +130,13 @@ const EditFormInput = () => {
   return (
     <Card className="bg-white" id={inputNumber}>
       {!inputId ? (
-        <div>Błąd pola fomrularza, skontanktuj się z administratorem</div>
+        <div id={`input-${input.order}`}>
+          Błąd pola fomrularza, skontanktuj się z administratorem
+        </div>
       ) : (
         <FormProvider {...methods}>
           <div
+            id={input.id || `input-${input.order}`}
             ref={focusRegionRef}
             tabIndex={-1}
             className="rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"

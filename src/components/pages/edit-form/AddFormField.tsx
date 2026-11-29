@@ -4,7 +4,7 @@ import { addFormFieldAction } from "@/actions/edit-form/addFormFieldAction";
 import { Button, Icon } from "@/components/shared";
 import { useAutoLoader } from "@/context/LoaderContextProvider";
 import {
-  useAddFieldPublishError,
+  useHeaderPublishError,
   usePublishFormErrorSetters,
 } from "@/context/PublishFormErrorContextProvider";
 import { InputType } from "@/enums";
@@ -15,12 +15,12 @@ import { useErrorBoundary } from "react-error-boundary";
 
 type Props = {
   formId: string;
-  idx: number;
+  inputCount: number;
 };
 
-const AddFormField = ({ formId }: Props) => {
+const AddFormField = ({ formId, inputCount }: Props) => {
   const { setAddFieldPublishError } = usePublishFormErrorSetters();
-  const { error: addFieldPublishError } = useAddFieldPublishError();
+  const { error: headerPublishError } = useHeaderPublishError();
   const router = useRouter();
   const { showBoundary } = useErrorBoundary();
 
@@ -38,8 +38,8 @@ const AddFormField = ({ formId }: Props) => {
           validation: {},
           options: [],
         });
-        setAddFieldPublishError("");
         if (result && "validationErrors" in result) return;
+        setAddFieldPublishError("");
         markLastEditFieldForFocus(formId);
         router.refresh();
       } catch (err) {
@@ -50,7 +50,7 @@ const AddFormField = ({ formId }: Props) => {
 
   return (
     <div className="relative mb-32">
-      {!!addFieldPublishError && (
+      {headerPublishError && inputCount === 0 && (
         <Icon
           id="addBtn"
           icon="exclamation"

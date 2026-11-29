@@ -64,3 +64,17 @@ export const getSortedInputs = (form: Form | FormSerialized): FormInput[] =>
 
 export const maxFormCount =
   Number(process.env.NEXT_PUBLIC_MAX_FORMS_PER_USER) || 10;
+
+export const getPublishFormInputErrors = (inputs: FormInput[]) => {
+  const missingHeaderInput = inputs.find(({ header }) => !header);
+
+  return {
+    addFieldError: inputs.length ? null : "dodaj jedno pytanie",
+    missingHeadersError: missingHeaderInput
+      ? {
+          msg: "wpisz tytuł pytania",
+          id: missingHeaderInput.id || `input-${missingHeaderInput.order}`,
+        }
+      : null,
+  };
+};
