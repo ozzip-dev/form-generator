@@ -31,7 +31,7 @@ export const arcjetRules = arcjet({
     slidingWindow({
       mode: "LIVE",
       interval: 600,
-      max: 2,
+      max: 5,
       characteristics: ["ip.src"],
     }),
   ],
