@@ -10,7 +10,7 @@ const FieldIndicators = ({
   isHiddenInput,
 }: Props) => {
   return (
-    <div className="flex flex-col gap-1">
+    <div className="mt-8 flex flex-col gap-1">
       {(isRequiredInput || isUniqueInput || isHiddenInput) && (
         <div className="text-xs text-error">* Odpowiedź wymagana</div>
       )}

@@ -20,7 +20,7 @@ const HEADER_FIELDS: {
   {
     key: "title",
     value: (form) => !!form.title,
-    message: "wpisz tytuł",
+    message: "wpisz tytuł formularza",
   },
   {
     key: "type",

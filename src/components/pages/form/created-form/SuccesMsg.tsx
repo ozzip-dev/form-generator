@@ -1,30 +1,13 @@
 import { Card, Header } from "@/components/shared";
-import { Dispatch, SetStateAction } from "react";
 
-type Props = {
-  setSucces: Dispatch<SetStateAction<boolean>>;
-};
-
-const SuccesMsg = (props: Props) => {
-  const closeSucces = () => {
-    props.setSucces((prev) => !prev);
-  };
-
+const SuccesMsg = () => {
   return (
-    <div className="fixed inset-0 z-[9999] flex h-full flex-col bg-white">
-      <div className="shrink-0">
-        <Header>
-          <div className="text-transparent">e</div>
-        </Header>
-      </div>
-
-      <div className="flex flex-1 flex-col items-center gap-4">
-        <Card className="mt-48 !px-12 !py-16 sm:!px-36">
-          <div className="mb-10 text-center text-lg font-semibold">
-            Dane zostały pomyślnie zapisane
-          </div>
-        </Card>
-      </div>
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-bg-dark">
+      <Card className="!px-12 !py-16 sm:!px-36">
+        <div className="text-center text-lg font-semibold">
+          Dane zostały pomyślnie zapisane
+        </div>
+      </Card>
     </div>
   );
 };

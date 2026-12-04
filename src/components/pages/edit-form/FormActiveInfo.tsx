@@ -247,7 +247,7 @@ const FormActiveInfo = ({ submissionCount }: Props) => {
         </Card>
       </div>
       <div className="scrollbar-custom sticky top-0 mb-32 pt-8 md:mb-0 md:h-[calc(100dvh-11rem)] md:w-[26rem]">
-        <Card className="!p-0 !pr-1 md:h-full md:max-h-[44rem]">
+        <Card className="!p-0 !pr-1">
           {isAuthor && _id && (
             <div className="flex flex-col overflow-y-auto p-8 md:h-full">
               {" "}
