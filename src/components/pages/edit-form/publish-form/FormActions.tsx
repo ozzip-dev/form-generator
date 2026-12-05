@@ -139,8 +139,6 @@ const FormActions = ({ formStructure }: Props) => {
     },
   ];
 
-  console.log("", errorsList);
-
   return (
     <div className="py-8">
       <Card className="mb-8 bg-white">

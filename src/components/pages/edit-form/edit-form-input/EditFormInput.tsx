@@ -146,7 +146,7 @@ const EditFormInput = () => {
                 formId={formId}
                 inputId={inputId}
               />
-              <div className="">
+              <div>
                 {!isInputTypeParagraph(input) && (
                   <div className="mb-4">
                     <InputFields
