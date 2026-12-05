@@ -44,6 +44,7 @@ const PublishFormButton = ({ form }: Props) => {
     }
     startTransition(publishForm);
   };
+
   useAutoLoader(isPending);
   return (
     <Button

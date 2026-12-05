@@ -111,6 +111,14 @@ const CreatedForm = (props: Props) => {
 
       const resp = await submitFormAction(_id, data, submittableInputs);
 
+      if (resp && "error" in resp) {
+        toast({
+          title: resp.error,
+          variant: "error",
+        });
+        return;
+      }
+
       if (resp?.validationErrors) {
         setClientErrors(resp.validationErrors, setError);
         return;
@@ -180,14 +188,14 @@ const CreatedForm = (props: Props) => {
       <div className="container my-20 !max-w-[800px]">
         <CreatedFormTopError displayInvalidInfo={hasErrors} />
 
-        {isSuccess && <SuccesMsg setSucces={setSuccess} />}
+        {isSuccess && <SuccesMsg />}
 
         {props.headerFileData && (
           <CreatedFormTopImage headerFileData={props.headerFileData} />
         )}
 
         <Card className="mb-8">
-          <h1 className="mb-8 text-xl">{title}</h1>
+          <h1 className="text-xl">{title}</h1>
           {description && (
             <FormDescription description={description} variant="published" />
           )}
