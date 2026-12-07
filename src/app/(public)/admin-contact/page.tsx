@@ -1,7 +1,6 @@
-"use client";
-
+import CopyContactButton from "@/components/pages/register/CopyContactButton";
 import RegisterForm from "@/components/pages/register/RegisterForm";
-import { Button, Card } from "@/components/shared";
+import { Card } from "@/components/shared";
 
 const stepsData = [
   {
@@ -58,19 +57,20 @@ const RegisterPage = () => {
           <Card className="flex flex-col gap-8">
             {" "}
             <h2 className="text-lg font-bold">Wolisz porozmawiać?</h2>
-            <Card className="flex items-center justify-between !p-4">
+            <Card className="flex flex-col gap-4 !p-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-font-light">E-mail</p>
                 <p>wstapdoip@ozzip.pl</p>
               </div>
 
-              <Button variant="empty-accent" className="">
-                Kopiuj
-              </Button>
+              <CopyContactButton format="email" />
             </Card>
-            <Card className="!p-4">
-              <p className="text-font-light">Telefon</p>
-              <p>514 252 205</p>
+            <Card className="flex flex-col gap-4 !p-4 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="text-font-light">Telefon</p>
+                <p>514 252 205</p>
+              </div>
+              <CopyContactButton format="phone" />
             </Card>
           </Card>
         </div>

@@ -82,7 +82,9 @@ const RegisterForm = () => {
 
   return (
     <Card className="mx-auto md:w-full">
-      <p className="mb-8 text-xl font-semibold">Napisz do nas</p>
+      <p className="mb-8 text-xl font-semibold">
+        Wyślij zgłoszenie rejestracyjne
+      </p>
       <form onSubmit={handleSubmit(onFormSubmit)}>
         <InputFields
           inputsData={dataInputsRegister}
