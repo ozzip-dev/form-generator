@@ -1,119 +1,83 @@
 "use client";
 
-import { submitFormAction } from "@/actions/sendEmailAction";
-import { Button, Card, InputFields } from "@/components/shared";
-import { useToast } from "@/context/ToastProvider";
-import { InputData, InputType } from "@/enums";
-import { useForm } from "react-hook-form";
+import RegisterForm from "@/components/pages/register/RegisterForm";
+import { Button, Card } from "@/components/shared";
 
-const dataInputsRegister: InputData[] = [
+const stepsData = [
   {
-    label: "Email",
-    name: "email",
-    type: InputType.EMAIL,
+    header: "Wyślij zgłoszenie",
+    message: "Podaj nazwę organizacji i dane kontaktowe. Wystarczy kilka zdań.",
   },
   {
-    label: "Numer telefonu",
-    name: "phoneNumber",
-    type: InputType.NUMBER,
+    header: "Potwierdzimy dane",
+    message:
+      "Skontaktujemy się z Tobą, żeby upewnić się, że konto trafi do właściwej osoby.",
   },
   {
-    label: "Nazwa organizacji",
-    name: "organization",
-    type: InputType.TEXT,
-  },
-  {
-    label: "Wiadomość",
-    name: "message",
-    type: InputType.SUPER_TEXT,
+    header: "Zaczynasz korzystać",
+    message: "Zakładamy konto dla organizacji.",
   },
 ];
 
-const AdminContactPage = () => {
-  const { toast } = useToast();
-
-  const methods = useForm({
-    mode: "all",
-  });
-
-  const {
-    register,
-    control,
-    handleSubmit,
-    formState: { isSubmitting, errors, isValid },
-    reset,
-  } = methods;
-
-  const onFormSubmit = async (data: any) => {
-    try {
-      const result = await submitFormAction(data);
-
-      if (result.success) {
-        toast({
-          title: "Wiadomość wysłana",
-          description: result.message || "Czekaj na odpowiedź",
-          variant: "success",
-        });
-        reset();
-      } else {
-        toast({
-          title: "Wystąpił błąd",
-          description: "Nie udało się wysłać wiadomości. Spróbuj ponownie.",
-          variant: "error",
-        });
-      }
-    } catch (err) {
-      console.error("Form submission error:", err);
-
-      toast({
-        title: "Wystąpił błąd",
-        description: "Nie udało się wysłać wiadomości. Spróbuj ponownie.",
-        variant: "error",
-      });
-    }
-  };
-
+const RegisterPage = () => {
   return (
-    <div className="h-full flex-col items-center justify-center overflow-y-auto">
-      <Card className="mx-auto w-5/6 max-w-[60rem] text-center sm:w-2/3">
-        <h2 className="mb-4 text-lg font-semibold">Kontakt</h2>
+    <div className="container h-full flex-col items-center justify-center overflow-y-auto py-20">
+      <div className="">
+        <h1 className="text-xl font-bold">
+          Załóż konto dla swojej organizacji
+        </h1>
 
-        <p className="mb-10 text-font-dark">
-          Reprezentujesz związek zawodowy i chcesz korzystać z aplikacji
-          <span className="font-semibold"> Formy Pracy</span> w swojej
-          działaności?
+        <p className="mb-20 mt-8 text-font-light md:w-2/3">
+          Formy Pracy to bezpłatne narzędzie dla związków zawodowych do
+          głosowań, ankiet i referendów. Konta zakłada administrator, więc
+          napisz do nas albo zadzwoń. Umówimy się na szczegóły.
         </p>
-
-        <div className="mb-4">
-          Skontaktuj się z administratorem, aby utworzyć konto dla swojej
-          organizacji.
-        </div>
-        <div className="">
-          Email: <span className="font-semibold">wstapdoip@ozzip.pl</span>
-        </div>
-        <div className="mt-1">
+      </div>
+      <div className="flex flex-col gap-8 md:flex-row">
+        <div>
           {" "}
-          Telefon: <span className="font-semibold">514 252 205</span>
+          <Card className="mb-8">
+            <h2 className="mb-4 text-lg font-bold">Jak to wygląda</h2>
+            <ul className="flex flex-col gap-8">
+              {stepsData.map(({ header, message }, idx) => {
+                return (
+                  <li key={header} className="flex gap-8">
+                    {" "}
+                    <div className="mb-auto flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent text-white">
+                      {idx + 1}
+                    </div>
+                    <div>
+                      <p className="font-bold">{header}</p>
+                      <p className="text-font-light">{message}</p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </Card>
+          <Card className="flex flex-col gap-8">
+            {" "}
+            <h2 className="text-lg font-bold">Wolisz porozmawiać?</h2>
+            <Card className="flex items-center justify-between !p-4">
+              <div>
+                <p className="text-font-light">E-mail</p>
+                <p>wstapdoip@ozzip.pl</p>
+              </div>
+
+              <Button variant="empty-accent" className="">
+                Kopiuj
+              </Button>
+            </Card>
+            <Card className="!p-4">
+              <p className="text-font-light">Telefon</p>
+              <p>514 252 205</p>
+            </Card>
+          </Card>
         </div>
-      </Card>
-      <Card className="mx-auto w-5/6 max-w-[60rem] sm:w-2/3">
-        <form onSubmit={handleSubmit(onFormSubmit)}>
-          <InputFields
-            inputsData={dataInputsRegister}
-            errorMsg={errors}
-            register={register}
-          />
-          <Button
-            isLoading={isSubmitting}
-            type="submit"
-            className="m-auto !px-20 !py-4 !text-base"
-          >
-            Wyślij
-          </Button>
-        </form>
-      </Card>
+        <RegisterForm />
+      </div>
     </div>
   );
 };
 
-export default AdminContactPage;
+export default RegisterPage;

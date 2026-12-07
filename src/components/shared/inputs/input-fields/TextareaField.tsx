@@ -25,7 +25,7 @@ const TextareaField = (props: Props) => {
         aria-invalid={!!props.error}
         aria-describedby={props.error ? `${name}-error` : undefined}
         disabled={props.isLoading?.[name]}
-        className={`peer w-full rounded-sm border border-gray p-3 text-sm focus:border-accent focus:outline-none ${props.isLoading?.[name] ? "cursor-not-allowed opacity-50" : ""} `}
+        className={`peer w-full rounded-sm border border-gray p-3 focus:border-accent focus:outline-none ${props.isLoading?.[name] ? "cursor-not-allowed opacity-50" : ""} `}
         placeholder={placeholder}
         defaultValue={defaultValue}
         {...(props.register
