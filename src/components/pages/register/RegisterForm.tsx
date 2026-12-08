@@ -4,7 +4,13 @@ import { submitFormAction } from "@/actions/sendEmailAction";
 import { Button, Card, InputFields } from "@/components/shared";
 import { useToast } from "@/context/ToastProvider";
 import { InputData, InputType } from "@/enums";
+import {
+  RegisterFormSchema,
+  registerFormSchema,
+} from "@/lib/zod-schema/registerFormSchema";
 import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { setClientErrors } from "@/helpers/helpers-validation/handleFormErrors";
 
 const dataInputsRegister: InputData[] = [
   {
@@ -36,38 +42,46 @@ const dataInputsRegister: InputData[] = [
   },
 ];
 
+const defaultValues = {
+  organization: "",
+  email: "",
+  phoneNumber: "",
+  message: "",
+};
+
 const RegisterForm = () => {
   const { toast } = useToast();
 
-  const methods = useForm({
+  const methods = useForm<RegisterFormSchema>({
+    resolver: zodResolver(registerFormSchema),
+    defaultValues,
     mode: "all",
   });
 
   const {
     register,
-    control,
     handleSubmit,
-    formState: { isSubmitting, errors, isValid },
+    formState: { isSubmitting, errors },
     reset,
+    setError,
   } = methods;
 
-  const onFormSubmit = async (data: any) => {
+  const onFormSubmit = async (data: RegisterFormSchema) => {
     try {
-      const result = await submitFormAction(data);
+      const resp = await submitFormAction(data);
 
-      if (result.success) {
+      if (resp?.validationErrors) {
+        setClientErrors(resp.validationErrors, setError);
+        return;
+      }
+
+      if (resp.success) {
         toast({
           title: "Wiadomość wysłana",
-          description: result.message || "Czekaj na odpowiedź",
+          description: resp.message || "Czekaj na odpowiedź",
           variant: "success",
         });
         reset();
-      } else {
-        toast({
-          title: "Wystąpił błąd",
-          description: "Nie udało się wysłać wiadomości. Spróbuj ponownie.",
-          variant: "error",
-        });
       }
     } catch (err) {
       console.error("Form submission error:", err);
@@ -82,9 +96,7 @@ const RegisterForm = () => {
 
   return (
     <Card className="mx-auto md:w-full">
-      <p className="mb-8 text-xl font-semibold">
-        Wyślij zgłoszenie rejestracyjne
-      </p>
+      <p className="mb-8 text-lg font-bold">Wyślij zgłoszenie rejestracyjne</p>
       <form onSubmit={handleSubmit(onFormSubmit)}>
         <InputFields
           inputsData={dataInputsRegister}

@@ -5,7 +5,7 @@ import { Card } from "@/components/shared";
 const stepsData = [
   {
     header: "Wyślij zgłoszenie",
-    message: "Podaj nazwę organizacji i dane kontaktowe. Wystarczy kilka zdań.",
+    message: "Podaj nazwę organizacji i dane kontaktowe.",
   },
   {
     header: "Potwierdzimy dane",
@@ -56,21 +56,20 @@ const RegisterPage = () => {
           </Card>
           <Card className="flex flex-col gap-8">
             {" "}
-            <h2 className="text-lg font-bold">Wolisz porozmawiać?</h2>
-            <Card className="flex flex-col gap-4 !p-4 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <p className="text-font-light">E-mail</p>
-                <p>wstapdoip@ozzip.pl</p>
-              </div>
-
-              <CopyContactButton format="email" />
-            </Card>
+            <h2 className="text-lg font-bold">Wolisz porozmawiać?</h2>{" "}
             <Card className="flex flex-col gap-4 !p-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-font-light">Telefon</p>
                 <p>514 252 205</p>
               </div>
               <CopyContactButton format="phone" />
+            </Card>
+            <Card className="flex flex-col gap-4 !p-4 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="text-font-light">E-mail</p>
+                <p>wstapdoip@ozzip.pl</p>
+              </div>
+              <CopyContactButton format="email" />
             </Card>
           </Card>
         </div>

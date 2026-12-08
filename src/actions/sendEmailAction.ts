@@ -1,8 +1,21 @@
 "use server";
 
 import { transporterRegister } from "@/lib/mailer";
+import {
+  registerFormSchema,
+  RegisterFormSchema,
+} from "@/lib/zod-schema/registerFormSchema";
 
-export async function submitFormAction(data: any) {
+export async function submitFormAction(data: RegisterFormSchema) {
+  const validationResult = registerFormSchema.safeParse(data);
+
+  if (!validationResult.success) {
+    return {
+      success: false,
+      validationErrors: validationResult.error.formErrors.fieldErrors,
+    };
+  }
+
   try {
     await transporterRegister.sendMail({
       from: `"FORMY PRACY" <${process.env.GMAIL_USER}>`,
