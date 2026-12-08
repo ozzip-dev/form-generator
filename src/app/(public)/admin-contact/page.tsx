@@ -1,6 +1,6 @@
 import CopyContactButton from "@/components/pages/register/CopyContactButton";
 import RegisterForm from "@/components/pages/register/RegisterForm";
-import { Card } from "@/components/shared";
+import { Card, Icon } from "@/components/shared";
 
 const stepsData = [
   {
@@ -16,6 +16,11 @@ const stepsData = [
     header: "Zaczynasz korzystać",
     message: "Zakładamy konto dla organizacji.",
   },
+];
+
+const contactData = [
+  { type: "Telefon", contact: "514 252 205", icon: "phone" },
+  { type: "E-mail", contact: "wstapdoip@ozzip.pl", icon: "mail" },
 ];
 
 const RegisterPage = () => {
@@ -57,20 +62,26 @@ const RegisterPage = () => {
           <Card className="flex flex-col gap-8">
             {" "}
             <h2 className="text-lg font-bold">Wolisz porozmawiać?</h2>{" "}
-            <Card className="flex flex-col gap-4 !p-4 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <p className="text-font-light">Telefon</p>
-                <p>514 252 205</p>
-              </div>
-              <CopyContactButton format="phone" />
-            </Card>
-            <Card className="flex flex-col gap-4 !p-4 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <p className="text-font-light">E-mail</p>
-                <p>wstapdoip@ozzip.pl</p>
-              </div>
-              <CopyContactButton format="email" />
-            </Card>
+            {contactData.map(({ contact, type, icon }) => {
+              return (
+                <Card
+                  key={contact}
+                  className="flex flex-col gap-4 !p-4 sm:flex-row sm:items-center sm:justify-between"
+                >
+                  <div className="flex items-center gap-4">
+                    <div className="rounded-sm bg-accent-lighter p-4">
+                      <Icon icon={icon} size={16} className="bg-white" />
+                    </div>
+
+                    <div>
+                      <p className="text-font-light">{type}</p>
+                      <p>{contact}</p>
+                    </div>
+                  </div>
+                  <CopyContactButton format="phone" />
+                </Card>
+              );
+            })}
           </Card>
         </div>
         <RegisterForm />

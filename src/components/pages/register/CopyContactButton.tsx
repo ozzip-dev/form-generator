@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/shared";
+import { Button, Icon } from "@/components/shared";
 import { useToast } from "@/context/ToastProvider";
 import { email } from "better-auth";
 
@@ -39,7 +39,16 @@ const CopyContactButton = ({ format }: Props) => {
 
   return (
     <Button variant="empty-accent" onClickAction={() => handleCopy(dataFormat)}>
-      Kopiuj
+      <div className="flex items-center gap-2">
+        {
+          <Icon
+            icon="copy"
+            size={16}
+            className="bg-accent group-hover:bg-white"
+          />
+        }
+        <p>Kopiuj</p>
+      </div>
     </Button>
   );
 };

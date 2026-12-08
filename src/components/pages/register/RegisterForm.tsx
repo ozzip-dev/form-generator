@@ -110,7 +110,7 @@ const RegisterForm = () => {
         <Button
           isLoading={isSubmitting}
           type="submit"
-          className="ml-auto !px-20 !py-4 !text-base"
+          className="m-auto !px-20 !py-4 !text-base"
         >
           Wyślij zgłoszenie
         </Button>
