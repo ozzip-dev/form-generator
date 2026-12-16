@@ -4,7 +4,7 @@ import CardSmall from "@/components/shared/cards/CardSmall";
 const voteVisibilityItems = [
   {
     header: "Anonimowe",
-    text: "Zbiorcze podsumowanie odpowiedzi bez powiązania z konkretnym głosującym.",
+    text: "Odpowiedzi bez powiązania z konkretnym głosującym.",
     activeBars: 0,
   },
   {
@@ -39,7 +39,7 @@ const VoteVisibility = () => {
                   <div>
                     <h3 className="mb-6 text-lg font-bold">{header}</h3>
 
-                    <p className="text-font-light pb-6">{text}</p>
+                    <p className="pb-6 text-font-light">{text}</p>
                   </div>
 
                   <div className="mt-auto flex gap-2">

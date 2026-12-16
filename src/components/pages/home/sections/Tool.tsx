@@ -5,7 +5,6 @@ import CardSmall from "@/components/shared/cards/CardSmall";
 import IconCart from "@/components/shared/icons/IconCart";
 
 const Tool = () => {
-  // Pawel: na razie zostawiam stare ikony w .svg w /public
   const toolData: { icon: string; header: string; subheader: string }[] = [
     {
       icon: "lightning",
@@ -20,7 +19,7 @@ const Tool = () => {
     {
       icon: "file-arrow",
       header: "Eksport do .xls i .pdf",
-      subheader: "Tabele i wykresy aktualizowane po każdej odpowiedzi",
+      subheader: "Dokumentacjia potrzebna organizacji.",
     },
     {
       icon: "comment",
@@ -33,9 +32,9 @@ const Tool = () => {
     <section>
       <div className="container py-20">
         <SectionHeader
-          title="Dla organizacji pracowniczych"
-          header="Szybkie decyzje podejmowane wspólnie"
-          subheader="Wszystko, czego potrzebujesz, żeby od pytania dojść do wyniku."
+          title="Sprawniejsza organizacja"
+          header="Szybkie konsultacje, mniej formalności"
+          subheader="Ułatwiaj udział w działaniach organizacji, niezależnie od miejsca i czasu pracy."
         />
 
         <ul className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

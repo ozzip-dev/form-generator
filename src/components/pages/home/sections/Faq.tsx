@@ -29,6 +29,16 @@ const faqData = [
       </p>
     ),
   },
+  {
+    header: "Czy aplikacja umożliwia dokumentacje zgód i oświadczeń?",
+    content: (
+      <p className="mt-8">
+        Formularze mogą służyć do zbierania deklaracji i oświadczeń. Ich
+        skuteczniść prawna zależy od treści, sposóbu indentyfikacji uczestników
+        i wymagań danej struktury organizacyjnej.
+      </p>
+    ),
+  },
 
   {
     header: "Jak długo przechowywane są zebrane dane?",
@@ -57,7 +67,7 @@ const Faq = () => {
       <div className="container-sm py-20">
         <SectionHeader header="Często zadawane pytania" />
 
-        <ul className="text-font-dark mx-auto mt-12 flex list-none flex-col gap-6">
+        <ul className="mx-auto mt-12 flex list-none flex-col gap-6 text-font-dark">
           {faqData.map(({ header, content }, idx) => {
             const isOpen = !!openItems[idx];
             return (
