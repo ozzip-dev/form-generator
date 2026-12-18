@@ -3,6 +3,9 @@
 # form-generator - Next/TS, MongoDB
 ## Generator formularzy sieciujący komisje związków zawodowych
 A  full-stack application to support trade union organizations with digital tools for collaboration, voting, and knowledge sharing. 
+
+<img  alt="" src="https://github.com/user-attachments/assets/aaad90f5-63e5-4c22-8670-97418ec6bb5d"   width="400"  />
+                                                                     
 <br/> <br/>
 **Admin** - manages registrations and grants moderator privileges. 
 
