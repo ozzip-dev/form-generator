@@ -130,6 +130,7 @@ The application was developed with grant support received in the grant competiti
 * nodemailer
 * html2canvas
 * tiptap
+* arcjet
 
 
 ## Hooks
