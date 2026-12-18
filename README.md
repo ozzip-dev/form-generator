@@ -1,4 +1,3 @@
-<img width="507" height="409" alt="chrome_kr0xVAGnLT" src="https://github.com/user-attachments/assets/f7af74a8-0143-4073-9973-c466be4e0f2a" />
 # form-generator - Next/TS, MongoDB
 ## Generator formularzy sieciujący komisje związków zawodowych
 A  full-stack application to support trade union organizations with digital tools for collaboration, voting, and knowledge sharing. 
@@ -29,7 +28,7 @@ A  full-stack application to support trade union organizations with digital tool
 - Manage and view all submissions in the moderator dashboard.
   
   <img 
-    src="https://github.com/user-attachments/assets/cf3467ff-db17-462b-920b-6c5083e6bc90" 
+    src="https://github.com/user-attachments/assets/b22871ff-7bdc-4e49-a6bc-e07424fdd1b4" 
     alt="" 
     width="400" 
     height="200"
@@ -51,10 +50,10 @@ A  full-stack application to support trade union organizations with digital tool
   />
 
 #### Archive
+
 - Store and access protocols and documentation from collective disputes.
 
-  <img 
-    src="https://github.com/user-attachments/assets/89b4b1ae-c955-4695-acdb-1db299eee476" 
+  <img alt="chrome_gsL1Uof2Ri" src="https://github.com/user-attachments/assets/60f156e0-315e-421f-891e-2ad89c1afc93" 
     alt="" 
     width="400" 
     height="200"
@@ -67,7 +66,7 @@ A  full-stack application to support trade union organizations with digital tool
   <img   width="400" 
     height="200"
      alt=""
-     src="https://github.com/user-attachments/assets/7d6389f1-8f81-42c7-adf4-22d9186b4534" />
+     src="https://github.com/user-attachments/assets/6f0734cf-192c-4328-b84e-a4d8b4d951a7" />
 
 
 
