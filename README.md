@@ -1,3 +1,4 @@
+<img width="507" height="409" alt="chrome_kr0xVAGnLT" src="https://github.com/user-attachments/assets/f7af74a8-0143-4073-9973-c466be4e0f2a" />
 # form-generator - Next/TS, MongoDB
 ## Generator formularzy sieciujący komisje związków zawodowych
 A  full-stack application to support trade union organizations with digital tools for collaboration, voting, and knowledge sharing. 
@@ -15,7 +16,7 @@ A  full-stack application to support trade union organizations with digital tool
 #### Voting forms
 - Generate voting forms.
 
-<img width="400" alt="chrome_ttynzkx4P0" src="https://github.com/user-attachments/assets/623a6437-05d7-4332-ba32-cc9c2e2d1d86" />
+<img width="400" alt="chrome_ttynzkx4P0" src="https://github.com/user-attachments/assets/2e7dd333-6aba-44c5-86e2-25ff652adba4" />
 <br/> <br/>
 
     
