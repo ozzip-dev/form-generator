@@ -15,7 +15,7 @@ export class ArcjetError extends Error {
   }
 }
 
-export const arcjetRules = arcjet({
+const arcjetRules = arcjet({
   key: process.env.ARCJET_KEY!,
   rules: [
     shield({
